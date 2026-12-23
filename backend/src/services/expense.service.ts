@@ -10,7 +10,6 @@ export const getExpenses = async (
     category: string,
   sort:string
 ) => {
-  console.log("Service Hit");
   return expenseRepository.findAllExpense(
     user_id,
     page,
@@ -33,31 +32,29 @@ export const createExpense = async (
 };
 
 export const getExpenseById = async (
-    id: number
+    id: number,
+    user_id:number
 ) => {
-    return expenseRepository.findExpenseById(id);
+    return expenseRepository.findExpenseById(id, user_id);
 };
 
 
 export const updateExpense = async (
-    id: number,
-    title: string,
-    amount: number,
-    category: string
+  id: number,
+  title: string,
+  amount: number,
+  category: string,
+  user_id:number
 ) => {
-    return expenseRepository.updateExpense(
-        id,
-        title,
-        amount,
-        category
-    );
+  return expenseRepository.updateExpense(id, title, amount, category, user_id);
 };
 
 
 export const deleteExpense = async (
-    id: number
+    id: number,
+    user_id:number
 ) => {
-    return expenseRepository.deleteExpense(id);
+    return expenseRepository.deleteExpense(id, user_id);
 };
 
 

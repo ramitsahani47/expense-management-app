@@ -1,8 +1,10 @@
 
 import rateLimit from "express-rate-limit";
+import { env } from "../config/env"
+import {Request , Response , NextFunction} from "express"
 
 
-export const loginLimiter = rateLimit({
+ const limiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
     max: 5, // 5 requests
 
@@ -14,4 +16,9 @@ export const loginLimiter = rateLimit({
     standardHeaders: true,
     legacyHeaders: false
     
-});
+ });
+
+export const loginLimiter =
+    env.NODE_ENV === "test"
+        ? (_req: Request, _res: Response, next: NextFunction) => next()
+        : limiter

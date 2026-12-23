@@ -105,7 +105,7 @@ router.get('/monthly-summary',authMiddleware,getMonthlySummary)
  *       404:
  *         description: Expense not found
  */
-router.get("/:id", asyncHandler(getExpenseById));
+router.get("/:id",authMiddleware, asyncHandler(getExpenseById));
 
 
 /**
@@ -144,7 +144,7 @@ router.get("/:id", asyncHandler(getExpenseById));
  *       200:
  *         description: Expense updated successfully
  */
-router.put('/:id', updateExpense);
+router.put('/:id',authMiddleware, updateExpense);
 
 
 /**
@@ -169,6 +169,6 @@ router.put('/:id', updateExpense);
  *       404:
  *         description: Expense not found
  */
-router.delete('/:id', deleteExpense);
+router.delete('/:id',authMiddleware, deleteExpense);
 
 export default router;

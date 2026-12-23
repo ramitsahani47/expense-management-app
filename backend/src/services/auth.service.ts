@@ -4,6 +4,8 @@ import * as usersRepository from "../repositories/auth.repository";
 import ApiError from "../utils/ApiError";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import { logger } from "../logger/logger";
+
 
 
 export const createUser = async (
@@ -11,6 +13,17 @@ export const createUser = async (
     email: string,
     password: string
 ) => {
+
+    // Duplicate email check
+
+    const existingUser = await usersRepository.getUserByEmail(email);
+
+    if (existingUser) {
+        throw new ApiError(
+            400,
+            "Email already exists"
+        );
+     }
 
     const hashedPassword = await bcrypt.hash(password, 10)
 
@@ -86,6 +99,8 @@ export const login = async (
 
     const { password: _, refresh_token, ...userWithoutPassword } = user;
 
+    logger.info(`User logged in: ${email}`);
+
 
     return {
         user: userWithoutPassword,
@@ -143,4 +158,5 @@ export const logout = async (
     user_id: number
 ) => {
     await usersRepository.clearRefreshToken(user_id)
+    logger.info(`User logged out: ${user_id}`);
 };

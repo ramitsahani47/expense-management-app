@@ -9,7 +9,17 @@ export default function AppNavigator() {
   return (
     <Stack.Navigator>
       <Stack.Screen name="Home" component={HomeScreen} options={{headerShown:false}} />
-      <Stack.Screen name="AddExpense" component={AddExpenseScreen}  />
+      <Stack.Screen 
+        name="AddExpense" 
+        component={AddExpenseScreen}  
+        options={{
+          title: "New Expense",
+          headerStyle: { backgroundColor: "#F8FAFC" },
+          headerShadowVisible: false,
+          headerTintColor: "#0F172A",
+          headerTitleStyle: { fontWeight: "700", fontSize: 16 }
+        }} 
+      />
     </Stack.Navigator>
   );
 }

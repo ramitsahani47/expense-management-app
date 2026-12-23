@@ -8,7 +8,6 @@ export const findAllExpense = async (
   category: string,
   sort:string
 ) => {
-  console.log("Repository Hit");
     const offset = (page - 1) * limit;
     
     let orderBy = "created DESC";
@@ -79,50 +78,50 @@ export const createExpense = async (
 }; 
 
 
-export const findExpenseById = async (
-    id: number
-) => {
-    const result = await pool.query(
-        `SELECT * FROM expenses where id = $1`,
-        [id]
-    );
+export const findExpenseById = async (id: number, user_id:number) => {
+  const result = await pool.query(
+    `SELECT * FROM expenses where id = $1 AND user_id = $2`,
+    [id, user_id],
+  );
 
-    return result.rows[0];
+  return result.rows[0];
 };
 
 
 export const updateExpense = async (
-    id: number,
-    title: string,
-    amount: number,
-    category: string
+  id: number,
+  title: string,
+  amount: number,
+  category: string,
+  user_id: number
 ) => {
-    const result = await pool.query(
-        `UPDATE expenses 
+  const result = await pool.query(
+    `UPDATE expenses 
          SET
             title = $1,
             amount = $2,
             category = $3
 
-         WHERE id = $4
+         WHERE id = $4 AND user_id = $5
          RETURNING *   
         `,
-        [title, amount, category, id]
-    );
+    [title, amount, category, id, user_id],
+  );
 
-    return result.rows[0];
+  return result.rows[0];
 };
 
 
 export const deleteExpense = async (
-    id: number
+    id: number,
+    user_id:number
 ) => {
     const result = await pool.query(
-        `DELETE FROM expenses 
-                            WHERE id = $1
+      `DELETE FROM expenses 
+                            WHERE id = $1 AND user_id = $2
                             RETURNING *
                              `,
-        [id]
+      [id, user_id],
     );
 
     return result.rows[0];

@@ -1,6 +1,6 @@
 
 
-import { Request, Response } from "express";
+import { NextFunction, Request, Response } from "express";
 import * as usersService from "../services/auth.service";
 import ApiResponse from "../utils/ApiResponse";
 import ApiError from "../utils/ApiError";
@@ -8,7 +8,7 @@ import ApiError from "../utils/ApiError";
 
 
 
-export const createUser = async (req: Request, res: Response) => {
+export const createUser = async (req: Request, res: Response , next:NextFunction) => {
     try {
         const { name, email, password } = req.body;
 
@@ -22,7 +22,7 @@ export const createUser = async (req: Request, res: Response) => {
             )
         )
     } catch (error) {
-        res.status(400).json(error)
+        next(error);
     }
 };
 

@@ -1,5 +1,6 @@
 
 import dotenv from "dotenv";
+import { logger } from "./logger/logger";
 
 
 // Load .env file first 
@@ -13,5 +14,5 @@ const port = 5000;
 
 
 app.listen((port), () => {
-    console.log(`server running on ${port}`)
+    logger.info(`Server running on http://localhost:${port}`)
 })
